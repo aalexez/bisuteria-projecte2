@@ -10,3 +10,6 @@ nbproject/
 # Configuración local (contraseña de Oracle)
 servidor/src/main/resources/application-local.properties
 __MACOSX/
+target/
+nbproject/private/
+*.class
