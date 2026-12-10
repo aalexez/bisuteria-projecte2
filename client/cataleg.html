@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catàleg · Nus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estils.css">
+  <script type="module" src="js/cataleg.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">
+      <span class="perles" aria-hidden="true"><span></span><span></span><span></span></span>
+      nus
+    </a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inici</a>
+      <a href="cataleg.html" aria-current="page">Catàleg</a>
+      <a href="index.html#joc">Joc</a>
+      <a href="cistella.html" class="boto-cistella">Cistella (<span id="comptador-cistella">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cataleg">
+      <h1>Catàleg</h1>
+      <p id="total-productes">Carregant productes…</p>
+
+      <div class="disposicio">
+        <aside>
+          <form id="filtres">
+            <label>Cerca
+              <input type="search" name="cerca" placeholder="Nom o material…">
+            </label>
+            <fieldset id="filtre-categories">
+              <legend>Categoria</legend>
+              <!-- Les categories s'afegeixen des de cataleg.js -->
+            </fieldset>
+            <label>Preu mínim (€)
+              <input type="number" name="preuMin" min="0" step="1">
+            </label>
+            <label>Preu màxim (€)
+              <input type="number" name="preuMax" min="0" step="1">
+            </label>
+            <button type="submit">Aplicar filtres</button>
+            <button type="reset" class="secundari">Netejar</button>
+          </form>
+
+          <div id="zona-cistella" aria-label="Zona per deixar anar productes a la cistella">
+            <p>Deixa anar aquí</p>
+            <p>Arrossega un producte per afegir-lo a la cistella</p>
+          </div>
+        </aside>
+
+        <section id="productes" aria-label="Productes"></section>
+      </div>
+
+      <p id="missatge" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <template id="plantilla-producte">
+    <article class="producte" draggable="true">
+      <a class="imatge" href="#"><img src="" alt=""></a>
+      <p class="categoria"></p>
+      <h2><a href="#"></a></h2>
+      <p class="material"></p>
+      <div class="peu">
+        <p><span class="preu"></span><small class="iva"></small></p>
+        <button type="button" class="afegir">Afegir</button>
+      </div>
+    </article>
+  </template>
+
+  <footer>
+    <p>Nus és una empresa fictícia creada per al Projecte 2 (DAM2–DAW2). La compra és simulada: no es fa cap pagament.</p>
+  </footer>
+</body>
+</html>

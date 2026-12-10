@@ -1,0 +1,601 @@
+:root {
+  --lila: #5B2A86;
+  --lila-fosc: #3F1C5E;
+  --lila-clar: #F1EBF7;
+  --tinta: #221B2E;
+  --text-suau: #5E5670;
+  --teula: #C2410C;
+  --verd: #0F766E;
+  --ocre: #E9B949;
+  --fons: #FBFAFC;
+  --blanc: #FFFFFF;
+  --vora: #E6E1EC;
+  --error: #9F1D1D;
+  --error-fons: #FDECEA;
+  --radi: 10px;
+  --amplada: 1160px;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--fons);
+  line-height: 1.6;
+
+  h1, h2, h3 {
+    font-family: "Space Grotesk", sans-serif;
+    line-height: 1.15;
+  }
+
+  a {
+    color: var(--lila);
+
+    &:hover {
+      color: var(--lila-fosc);
+    }
+  }
+
+  button, .boto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: var(--radi);
+    background: var(--lila);
+    color: var(--blanc);
+    font: 600 15px Inter, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--lila-fosc);
+      color: var(--blanc);
+    }
+
+    &.secundari {
+      background: var(--blanc);
+      color: var(--lila);
+      border: 1.5px solid var(--lila);
+    }
+  }
+
+  input, select {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #CFC7DA;
+    border-radius: var(--radi);
+    font: 400 15px Inter, sans-serif;
+    box-sizing: border-box;
+  }
+
+  [role="alert"] {
+    padding: 12px 14px;
+    border-radius: var(--radi);
+    background: var(--error-fons);
+    color: var(--error);
+
+    &.ok {
+      background: #E6F3F1;
+      color: var(--verd);
+    }
+  }
+
+  .ocult {
+    position: absolute;
+    left: -9999px;
+  }
+
+  /* ---------- Capçalera ---------- */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 32px;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--vora);
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 24px "Space Grotesk", sans-serif;
+      color: var(--tinta);
+      text-decoration: none;
+
+      .perles {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+
+        span {
+          border-radius: 50%;
+
+          &:nth-child(1) { width: 12px; height: 12px; background: var(--lila); }
+          &:nth-child(2) { width: 9px; height: 9px; background: var(--teula); }
+          &:nth-child(3) { width: 7px; height: 7px; background: var(--verd); }
+        }
+      }
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+
+      a {
+        padding: 10px 14px;
+        border-radius: 8px;
+        color: var(--tinta);
+        font-weight: 500;
+        text-decoration: none;
+
+        &[aria-current="page"] {
+          background: var(--lila-clar);
+          color: var(--lila);
+        }
+
+        &.boto-cistella {
+          background: var(--lila);
+          color: var(--blanc);
+        }
+      }
+    }
+  }
+
+  /* ---------- Contingut ---------- */
+  main {
+    max-width: var(--amplada);
+    margin: 0 auto;
+    padding: 0 32px 64px;
+
+    /* Inici: portada */
+    section.portada {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 48px;
+      padding: 64px 0 48px;
+
+      div {
+        flex: 1 1 440px;
+
+        .etiqueta {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--teula);
+        }
+
+        h1 {
+          font-size: clamp(36px, 6vw, 56px);
+          margin: 12px 0 20px;
+        }
+
+        .botons {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+      }
+
+      figure {
+        flex: 1 1 360px;
+        margin: 0;
+
+        img {
+          width: 100%;
+          border-radius: 20px;
+          background: var(--lila-clar);
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+        }
+
+        figcaption {
+          font-size: 13px;
+          color: var(--text-suau);
+        }
+      }
+    }
+
+    /* Inici: taller, procés i joc */
+    section#taller, section#proces, section#joc {
+      padding: 40px 0;
+      border-top: 1px solid var(--vora);
+    }
+
+    section#proces {
+      img {
+        width: 100%;
+        max-height: 320px;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+
+      ol {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 0;
+        list-style: none;
+
+        li {
+          padding: 20px;
+          background: var(--blanc);
+          border: 1px solid var(--vora);
+          border-radius: 14px;
+
+          h3 {
+            margin: 0 0 8px;
+          }
+
+          p {
+            margin: 0;
+            color: var(--text-suau);
+          }
+        }
+      }
+    }
+
+    section#joc {
+      .zona-joc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+
+        canvas {
+          flex: 999 1 480px;
+          max-width: 100%;
+          background: var(--blanc);
+          border: 1px solid var(--vora);
+          border-radius: 16px;
+        }
+
+        aside {
+          flex: 1 1 240px;
+        }
+      }
+    }
+
+    /* Catàleg */
+    section.cataleg {
+      padding-top: 32px;
+
+      .disposicio {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: flex-start;
+
+        aside {
+          flex: 1 1 240px;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+
+          form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px;
+            background: var(--blanc);
+            border: 1px solid var(--vora);
+            border-radius: 16px;
+
+            label {
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              font-weight: 600;
+              font-size: 14px;
+            }
+
+            fieldset {
+              border: 0;
+              margin: 0;
+              padding: 0;
+
+              legend {
+                font-weight: 600;
+                font-size: 14px;
+              }
+
+              label {
+                flex-direction: row;
+                align-items: center;
+                font-weight: 400;
+              }
+            }
+          }
+
+          #zona-cistella {
+            padding: 20px;
+            border: 2px dashed #B9AFC6;
+            border-radius: 16px;
+            text-align: center;
+            background: var(--blanc);
+
+            &.sobre {
+              border-color: var(--lila);
+              background: var(--lila-clar);
+            }
+
+            p {
+              margin: 4px 0;
+            }
+          }
+        }
+
+        #productes {
+          flex: 999 1 600px;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 20px;
+
+          article.producte {
+            display: flex;
+            flex-direction: column;
+            background: var(--blanc);
+            border: 1px solid var(--vora);
+            border-radius: 16px;
+            overflow: hidden;
+
+            .imatge {
+              img {
+                display: block;
+                width: 100%;
+                aspect-ratio: 1;
+                object-fit: cover;
+                background: var(--lila-clar);
+              }
+            }
+
+            .categoria, h2, .material, .peu {
+              margin: 0 18px;
+            }
+
+            .categoria {
+              margin-top: 14px;
+              font-size: 12px;
+              font-weight: 600;
+              text-transform: uppercase;
+              color: var(--teula);
+            }
+
+            h2 {
+              font-size: 17px;
+
+              a {
+                color: var(--tinta);
+                text-decoration: none;
+              }
+            }
+
+            .material {
+              font-size: 14px;
+              color: var(--text-suau);
+            }
+
+            .peu {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-top: auto;
+              padding: 14px 0 18px;
+
+              .preu {
+                font: 700 20px "Space Grotesk", sans-serif;
+              }
+
+              .iva {
+                display: block;
+                font-size: 12px;
+                color: var(--text-suau);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    /* Fitxa de producte */
+    section.fitxa {
+      padding-top: 24px;
+
+      article {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 48px;
+
+        figure {
+          flex: 1 1 400px;
+          margin: 0;
+
+          img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 20px;
+            background: var(--lila-clar);
+          }
+        }
+
+        .dades {
+          flex: 1 1 400px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+
+          .categoria {
+            margin: 0;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--teula);
+          }
+
+          h1 {
+            margin: 0;
+            font-size: 40px;
+          }
+
+          .preu {
+            padding: 16px 20px;
+            background: var(--blanc);
+            border: 1px solid var(--vora);
+            border-radius: 14px;
+
+            p {
+              margin: 0;
+            }
+
+            #fitxa-pvp {
+              font: 700 32px "Space Grotesk", sans-serif;
+            }
+
+            #fitxa-desglossament {
+              font-size: 14px;
+              color: var(--text-suau);
+            }
+          }
+
+          form {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+
+            label {
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              font-size: 14px;
+              font-weight: 600;
+
+              input {
+                width: 90px;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    /* Cistella */
+    section.cistella {
+      padding-top: 32px;
+
+      .disposicio {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        align-items: flex-start;
+
+        .taula {
+          flex: 999 1 560px;
+          overflow-x: auto;
+          background: var(--blanc);
+          border: 1px solid var(--vora);
+          border-radius: 16px;
+
+          table {
+            width: 100%;
+            border-collapse: collapse;
+
+            th, td {
+              padding: 14px 16px;
+              text-align: left;
+            }
+
+            th {
+              font-size: 13px;
+              color: var(--text-suau);
+            }
+
+            tbody {
+              tr {
+                border-top: 1px solid var(--vora);
+
+                input {
+                  width: 70px;
+                }
+              }
+            }
+          }
+
+          #cistella-buida {
+            padding: 32px;
+            text-align: center;
+          }
+        }
+
+        aside {
+          flex: 1 1 300px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+
+          .resum, form {
+            padding: 20px;
+            background: var(--blanc);
+            border: 1px solid var(--vora);
+            border-radius: 16px;
+          }
+
+          .resum {
+            p {
+              display: flex;
+              justify-content: space-between;
+              margin: 6px 0;
+            }
+
+            .total {
+              padding-top: 10px;
+              border-top: 1px solid var(--vora);
+              font: 700 22px "Space Grotesk", sans-serif;
+            }
+
+            small {
+              color: var(--text-suau);
+            }
+          }
+
+          form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+
+            h2 {
+              margin: 0;
+            }
+
+            label {
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+              font-size: 14px;
+              font-weight: 600;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* ---------- Peu ---------- */
+  footer {
+    padding: 28px 32px;
+    background: var(--tinta);
+    color: var(--vora);
+    font-size: 14px;
+
+    p {
+      max-width: var(--amplada);
+      margin: 4px auto;
+    }
+  }
+}

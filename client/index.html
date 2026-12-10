@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nus · Bijuteria feta a mà</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estils.css">
+  <script type="module" src="js/inici.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">
+      <span class="perles" aria-hidden="true"><span></span><span></span><span></span></span>
+      nus
+    </a>
+    <nav aria-label="Principal">
+      <a href="index.html" aria-current="page">Inici</a>
+      <a href="cataleg.html">Catàleg</a>
+      <a href="index.html#joc">Joc</a>
+      <a href="cistella.html" class="boto-cistella">Cistella (<span id="comptador-cistella">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div>
+        <p class="etiqueta">Ofici artesà · Bijuteria</p>
+        <h1>Fet a mà, nus a nus</h1>
+        <p>A Nus fem bijuteria artesana amb nusos, perles de vidre reciclat i retalls de pell de les adoberies d'Igualada. Cada peça es dissenya, s'enfila i es tanca a mà, sense cola.</p>
+        <div class="botons">
+          <a class="boto" href="cataleg.html">Veure el catàleg</a>
+          <a class="boto secundari" href="#joc">Jugar a enfilar un collaret</a>
+        </div>
+      </div>
+      <figure>
+        <img src="img/portada.jpg" alt="Collaret de perles de vidre fet al taller de Nus">
+        <figcaption>[Autoria · font · llicència de la imatge]</figcaption>
+      </figure>
+    </section>
+
+    <section id="taller">
+      <h2>El taller</h2>
+      <p>Nus va néixer el 2021 al barri del Rec d'Igualada, on durant segles hi va haver les adoberies de la ciutat. La Laia, dissenyadora tèxtil, i la Clara, que va aprendre a fer nusos mariners amb el seu avi pescador, van començar fent polseres per als amics amb vidre recuperat d'ampolles i làmpades.</p>
+      <p>Avui dissenyem, enfilem i rematem cada peça al taller, i organitzem tallers perquè tothom pugui fer la seva pròpia polsera.</p>
+    </section>
+
+    <section id="proces">
+      <h2>Com es fa una peça</h2>
+      <img src="img/proces.jpg" alt="Perles de vidre blaves i turqueses en un bol">
+      <ol>
+        <li><h3>Disseny</h3><p>Dibuixem la peça i triem els colors i les mides.</p></li>
+        <li><h3>Materials</h3><p>Seleccionem perles de vidre reciclat, fil encerat i retalls de pell.</p></li>
+        <li><h3>Enfilar i nuar</h3><p>Enfilem seguint el patró i fem els nusos un a un.</p></li>
+        <li><h3>Acabats</h3><p>Tanquem la peça amb un nus, la revisem i la preparem per entregar.</p></li>
+      </ol>
+    </section>
+
+    <section id="joc">
+      <h2>Joc: enfila el collaret</h2>
+      <p>Copia el patró abans que s'acabi el temps.</p>
+      <div class="zona-joc">
+        <canvas id="canvas-joc" width="640" height="320">El teu navegador no admet l'element canvas.</canvas>
+        <aside>
+          <h3>Instruccions</h3>
+          <ol>
+            <li>Mira el patró de dalt.</li>
+            <li>Clica o arrossega cada perla al fil, en ordre.</li>
+            <li>Tens 60 segons i 3 errors.</li>
+          </ol>
+          <button type="button" id="reiniciar-joc">Reiniciar partida</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fonts: CCAM · Distintiu d'Artesania (D'A) · Craft Catalonia · [autoria de textos i imatges]</p>
+    <p>Nus és una empresa fictícia creada per al Projecte 2 (DAM2–DAW2). La compra és simulada: no es fa cap pagament.</p>
+  </footer>
+</body>
+</html>
