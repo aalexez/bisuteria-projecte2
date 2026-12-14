@@ -1,0 +1,643 @@
+{
+  "info": {
+    "name": "Nus · API Projecte 2",
+    "description": "Contracte de l'API REST de Nus.\n\nTots els errors tenen el mateix format JSON: { codi, missatge, camp }. camp indica el camp incorrecte o és null.\n\nCodis HTTP: 200 OK, 201 creat, 400 dades incorrectes, 404 no trobat, 500 error del servidor (codi ERROR_INTERN).\n\nImports en euros amb 2 decimals. preu = preu sense IVA; pvp = preu amb IVA.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Llistar categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/categories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "categories"
+          ]
+        },
+        "description": "Llista totes les categories del catàleg."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Llista totes les categories del catàleg."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"nom\": \"Collarets\"\n  },\n  {\n    \"id\": 2,\n    \"nom\": \"Polseres\"\n  },\n  {\n    \"id\": 3,\n    \"nom\": \"Arracades\"\n  },\n  {\n    \"id\": 4,\n    \"nom\": \"Anells\"\n  },\n  {\n    \"id\": 5,\n    \"nom\": \"Kits i llibres\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Llistar productes (amb filtres)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productes?categoria=1&cerca=vidre&preuMin=10&preuMax=30",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productes"
+          ],
+          "query": [
+            {
+              "key": "categoria",
+              "value": "1"
+            },
+            {
+              "key": "cerca",
+              "value": "vidre"
+            },
+            {
+              "key": "preuMin",
+              "value": "10"
+            },
+            {
+              "key": "preuMax",
+              "value": "30"
+            }
+          ]
+        },
+        "description": "Catàleg de productes actius. Tots els filtres són opcionals. categoria es pot repetir (categoria=1&categoria=2). preuMin i preuMax filtren pel PVP (amb IVA)."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productes?categoria=1&cerca=vidre&preuMin=10&preuMax=30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productes"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "1"
+                },
+                {
+                  "key": "cerca",
+                  "value": "vidre"
+                },
+                {
+                  "key": "preuMin",
+                  "value": "10"
+                },
+                {
+                  "key": "preuMax",
+                  "value": "30"
+                }
+              ]
+            },
+            "description": "Catàleg de productes actius. Tots els filtres són opcionals. categoria es pot repetir (categoria=1&categoria=2). preuMin i preuMax filtren pel PVP (amb IVA)."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"nom\": \"Collaret Mar\",\n    \"descripcio\": \"Collaret de perles de vidre reciclat blau enfilades amb fil encerat i tancat amb un nus corredor.\",\n    \"preu\": 19.0,\n    \"pctIva\": 21,\n    \"pvp\": 22.99,\n    \"material\": \"Vidre reciclat blau i fil encerat\",\n    \"imatge\": \"collaret-mar.jpg\",\n    \"categoria\": {\n      \"id\": 1,\n      \"nom\": \"Collarets\"\n    }\n  }\n]"
+        },
+        {
+          "name": "400 Filtre incorrecte",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productes?categoria=1&cerca=vidre&preuMin=10&preuMax=30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productes"
+              ],
+              "query": [
+                {
+                  "key": "categoria",
+                  "value": "1"
+                },
+                {
+                  "key": "cerca",
+                  "value": "vidre"
+                },
+                {
+                  "key": "preuMin",
+                  "value": "10"
+                },
+                {
+                  "key": "preuMax",
+                  "value": "30"
+                }
+              ]
+            },
+            "description": "Catàleg de productes actius. Tots els filtres són opcionals. categoria es pot repetir (categoria=1&categoria=2). preuMin i preuMax filtren pel PVP (amb IVA)."
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"FILTRE_INVALID\",\n  \"missatge\": \"El preu mínim no pot ser més gran que el màxim.\",\n  \"camp\": \"preuMin\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Consultar producte",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productes/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productes",
+            "1"
+          ]
+        },
+        "description": "Fitxa d'un producte."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productes",
+                "1"
+              ]
+            },
+            "description": "Fitxa d'un producte."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 1,\n  \"nom\": \"Collaret Mar\",\n  \"descripcio\": \"Collaret de perles de vidre reciclat blau enfilades amb fil encerat i tancat amb un nus corredor.\",\n  \"preu\": 19.0,\n  \"pctIva\": 21,\n  \"pvp\": 22.99,\n  \"material\": \"Vidre reciclat blau i fil encerat\",\n  \"imatge\": \"collaret-mar.jpg\",\n  \"categoria\": {\n    \"id\": 1,\n    \"nom\": \"Collarets\"\n  }\n}"
+        },
+        {
+          "name": "404 Producte no trobat",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productes/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productes",
+                "999"
+              ]
+            },
+            "description": ""
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"PRODUCTE_NO_TROBAT\",\n  \"missatge\": \"No existeix cap producte amb id 999.\",\n  \"camp\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "Crear comanda",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/comandes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "comandes"
+          ]
+        },
+        "description": "Crea una comanda. El client només envia ids i quantitats: el servidor agafa els preus i l'IVA de la base de dades, calcula base, iva i total, i desa la comanda amb les línies en una transacció. Si alguna dada és incorrecta no es desa res.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idProducte\": 1,\n      \"quantitat\": 2\n    },\n    {\n      \"idProducte\": 9,\n      \"quantitat\": 1\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 Comanda creada",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comandes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes"
+              ]
+            },
+            "description": "Crea una comanda. El client només envia ids i quantitats: el servidor agafa els preus i l'IVA de la base de dades, calcula base, iva i total, i desa la comanda amb les línies en una transacció. Si alguna dada és incorrecta no es desa res.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idProducte\": 1,\n      \"quantitat\": 2\n    },\n    {\n      \"idProducte\": 9,\n      \"quantitat\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 100,\n  \"data\": \"2026-12-03T17:30:00\",\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idLinia\": 1,\n      \"idProducte\": 1,\n      \"nom\": \"Collaret Mar\",\n      \"quantitat\": 2,\n      \"preuUnitari\": 19.0,\n      \"ivaAplicat\": 21,\n      \"subtotal\": 46.0\n    },\n    {\n      \"idLinia\": 2,\n      \"idProducte\": 9,\n      \"nom\": \"Llibre Nus a nus\",\n      \"quantitat\": 1,\n      \"preuUnitari\": 12.0,\n      \"ivaAplicat\": 4,\n      \"subtotal\": 12.48\n    }\n  ],\n  \"base\": 50.0,\n  \"iva\": 8.46,\n  \"total\": 58.46\n}"
+        },
+        {
+          "name": "400 Comanda sense línies",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comandes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"COMANDA_BUIDA\",\n  \"missatge\": \"La comanda ha de tenir com a mínim un producte.\",\n  \"camp\": \"linies\"\n}"
+        },
+        {
+          "name": "400 Quantitat incorrecta",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comandes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idProducte\": 1,\n      \"quantitat\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"QUANTITAT_INVALIDA\",\n  \"missatge\": \"La quantitat ha de ser entre 1 i 10.\",\n  \"camp\": \"linies[0].quantitat\"\n}"
+        },
+        {
+          "name": "400 Dades del client incorrectes",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comandes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": {\n    \"nom\": \"\",\n    \"email\": \"laia\"\n  },\n  \"linies\": [\n    {\n      \"idProducte\": 1,\n      \"quantitat\": 2\n    },\n    {\n      \"idProducte\": 9,\n      \"quantitat\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"CLIENT_INVALID\",\n  \"missatge\": \"Cal indicar el nom i un correu electrònic vàlid.\",\n  \"camp\": \"client.email\"\n}"
+        },
+        {
+          "name": "400 Producte inexistent",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comandes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idProducte\": 999,\n      \"quantitat\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"PRODUCTE_NO_TROBAT\",\n  \"missatge\": \"No existeix cap producte amb id 999.\",\n  \"camp\": \"linies[0].idProducte\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Consultar comanda",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/comandes/100",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "comandes",
+            "100"
+          ]
+        },
+        "description": "Detall d'una comanda desada, amb els preus del moment de la compra."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comandes/100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes",
+                "100"
+              ]
+            },
+            "description": "Detall d'una comanda desada, amb els preus del moment de la compra."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 100,\n  \"data\": \"2026-12-03T17:30:00\",\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idLinia\": 1,\n      \"idProducte\": 1,\n      \"nom\": \"Collaret Mar\",\n      \"quantitat\": 2,\n      \"preuUnitari\": 19.0,\n      \"ivaAplicat\": 21,\n      \"subtotal\": 46.0\n    },\n    {\n      \"idLinia\": 2,\n      \"idProducte\": 9,\n      \"nom\": \"Llibre Nus a nus\",\n      \"quantitat\": 1,\n      \"preuUnitari\": 12.0,\n      \"ivaAplicat\": 4,\n      \"subtotal\": 12.48\n    }\n  ],\n  \"base\": 50.0,\n  \"iva\": 8.46,\n  \"total\": 58.46\n}"
+        },
+        {
+          "name": "404 Comanda no trobada",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comandes/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes",
+                "999"
+              ]
+            },
+            "description": ""
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"COMANDA_NO_TROBADA\",\n  \"missatge\": \"No existeix cap comanda amb id 999.\",\n  \"camp\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "PDF de la comanda",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/comandes/100/pdf",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "comandes",
+            "100",
+            "pdf"
+          ]
+        },
+        "description": "Informe de la comanda en PDF (JasperReports). Respon amb Content-Type: application/pdf."
+      },
+      "response": [
+        {
+          "name": "200 PDF",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comandes/100/pdf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes",
+                "100",
+                "pdf"
+              ]
+            },
+            "description": "Informe de la comanda en PDF (JasperReports). Respon amb Content-Type: application/pdf."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/pdf"
+            }
+          ],
+          "body": ""
+        },
+        {
+          "name": "404 Comanda no trobada",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comandes/999/pdf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "comandes",
+                "999",
+                "pdf"
+              ]
+            },
+            "description": ""
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"codi\": \"COMANDA_NO_TROBADA\",\n  \"missatge\": \"No existeix cap comanda amb id 999.\",\n  \"camp\": null\n}"
+        }
+      ]
+    }
+  ]
+}
