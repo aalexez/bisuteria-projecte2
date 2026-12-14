@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producte · Nus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estils.css">
+  <script type="module" src="js/fitxa.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">
+      <span class="perles" aria-hidden="true"><span></span><span></span><span></span></span>
+      nus
+    </a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inici</a>
+      <a href="cataleg.html" aria-current="page">Catàleg</a>
+      <a href="index.html#joc">Joc</a>
+      <a href="cistella.html" class="boto-cistella">Cistella (<span id="comptador-cistella">0</span>)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="fitxa">
+      <nav aria-label="Ruta"><a href="cataleg.html">Catàleg</a> / <span id="ruta-nom"></span></nav>
+
+      <article id="fitxa-producte">
+        <figure>
+          <img id="fitxa-imatge" src="" alt="">
+        </figure>
+        <div class="dades">
+          <p class="categoria" id="fitxa-categoria"></p>
+          <h1 id="fitxa-nom">Carregant…</h1>
+          <p id="fitxa-descripcio"></p>
+          <div class="preu">
+            <p id="fitxa-pvp"></p>
+            <p id="fitxa-desglossament"></p>
+          </div>
+          <p>Material: <span id="fitxa-material"></span></p>
+          <form id="form-afegir">
+            <label>Quantitat
+              <input type="number" name="quantitat" value="1" min="1" max="10" required>
+            </label>
+            <button type="submit">Afegir a la cistella</button>
+          </form>
+          <p id="missatge" role="alert" hidden></p>
+          <a href="cataleg.html">← Tornar al catàleg</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Nus és una empresa fictícia creada per al Projecte 2 (DAM2–DAW2). La compra és simulada: no es fa cap pagament.</p>
+  </footer>
+</body>
+</html>
