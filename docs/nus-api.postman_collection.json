@@ -324,7 +324,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": 100,\n  \"data\": \"2026-12-03T17:30:00\",\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idLinia\": 1,\n      \"idProducte\": 1,\n      \"nom\": \"Collaret Mar\",\n      \"quantitat\": 2,\n      \"preuUnitari\": 19.0,\n      \"ivaAplicat\": 21,\n      \"subtotal\": 46.0\n    },\n    {\n      \"idLinia\": 2,\n      \"idProducte\": 9,\n      \"nom\": \"Llibre Nus a nus\",\n      \"quantitat\": 1,\n      \"preuUnitari\": 12.0,\n      \"ivaAplicat\": 4,\n      \"subtotal\": 12.48\n    }\n  ],\n  \"base\": 50.0,\n  \"iva\": 8.46,\n  \"total\": 58.46\n}"
+          "body": "{\n  \"id\": 100,\n  \"data\": \"2026-12-03T17:30:00\",\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idLinia\": 1,\n      \"idProducte\": 1,\n      \"nom\": \"Collaret Mar\",\n      \"quantitat\": 2,\n      \"preuUnitari\": 19.0,\n      \"ivaAplicat\": 21,\n      \"subtotal\": 45.98\n    },\n    {\n      \"idLinia\": 2,\n      \"idProducte\": 9,\n      \"nom\": \"Llibre Nus a nus\",\n      \"quantitat\": 1,\n      \"preuUnitari\": 12.0,\n      \"ivaAplicat\": 4,\n      \"subtotal\": 12.48\n    }\n  ],\n  \"base\": 50.0,\n  \"iva\": 8.46,\n  \"total\": 58.46\n}"
         },
         {
           "name": "400 Comanda sense línies",
@@ -531,7 +531,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"id\": 100,\n  \"data\": \"2026-12-03T17:30:00\",\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idLinia\": 1,\n      \"idProducte\": 1,\n      \"nom\": \"Collaret Mar\",\n      \"quantitat\": 2,\n      \"preuUnitari\": 19.0,\n      \"ivaAplicat\": 21,\n      \"subtotal\": 46.0\n    },\n    {\n      \"idLinia\": 2,\n      \"idProducte\": 9,\n      \"nom\": \"Llibre Nus a nus\",\n      \"quantitat\": 1,\n      \"preuUnitari\": 12.0,\n      \"ivaAplicat\": 4,\n      \"subtotal\": 12.48\n    }\n  ],\n  \"base\": 50.0,\n  \"iva\": 8.46,\n  \"total\": 58.46\n}"
+          "body": "{\n  \"id\": 100,\n  \"data\": \"2026-12-03T17:30:00\",\n  \"client\": {\n    \"nom\": \"Laia Puig\",\n    \"email\": \"laia@exemple.cat\"\n  },\n  \"linies\": [\n    {\n      \"idLinia\": 1,\n      \"idProducte\": 1,\n      \"nom\": \"Collaret Mar\",\n      \"quantitat\": 2,\n      \"preuUnitari\": 19.0,\n      \"ivaAplicat\": 21,\n      \"subtotal\": 45.98\n    },\n    {\n      \"idLinia\": 2,\n      \"idProducte\": 9,\n      \"nom\": \"Llibre Nus a nus\",\n      \"quantitat\": 1,\n      \"preuUnitari\": 12.0,\n      \"ivaAplicat\": 4,\n      \"subtotal\": 12.48\n    }\n  ],\n  \"base\": 50.0,\n  \"iva\": 8.46,\n  \"total\": 58.46\n}"
         },
         {
           "name": "404 Comanda no trobada",
